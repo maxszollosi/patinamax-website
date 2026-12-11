@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patina Max — the free gear log for climbers</title>
+<meta name="claude:search" content="Product website for Patina Max, a free climbing gear tracker app. A cinematic scroll through one day at the crag, from dawn to hike-out, with outdoor photography, app videos in a phone, a label-scanning effect, a drag-to-compare rope and a gear wall.">
+<meta name="description" content="Every piece of gear has a story. Track your climbing gear's age, inspections and history with honest, sourced reminders. Free, no account, no ads.">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patina Max">
+<meta property="og:url" content="https://patinamax.com/">
+<meta property="og:title" content="Patina Max: every piece of gear has a story">
+<meta property="og:description" content="The free gear log for climbers. Snap the label, see every piece's age, and know when to look closer. No account, no ads.">
+<meta property="og:image" content="https://patinamax.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Patina Max: a phone showing a climber's gear room in front of a granite wall at sunrise">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Patina Max: every piece of gear has a story">
+<meta name="twitter:description" content="The free gear log for climbers. Snap the label, see every piece's age, and know when to look closer.">
+<meta name="twitter:image" content="https://patinamax.com/og.jpg">
+<link rel="canonical" href="https://patinamax.com/">
+<link rel="icon" href="./favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="./media/dawn.jpg">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="stylesheet" href="./assets/home.css">
+<script>
+  (function () {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) document.documentElement.classList.add('motion');
+  })();
+</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="mark">
+    <img src="./assets/icon-512.png" alt="">
+    <div class="word">Patina <b>MAX</b></div>
+    <div class="line"></div>
+  </div>
+</div>
+
+<header class="hnav" id="nav">
+  <a class="brand" href="./" aria-label="Patina Max home">
+    <span class="wordmark">Patina <span class="max">MAX</span></span>
+  </a>
+  <nav aria-label="Main">
+    <a href="./support/">Support</a>
+    <a href="./privacy/">Privacy</a>
+    <a class="hide-sm" href="./terms/">Terms</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- 1. Dawn: the route up the wall; each pitch is a part of the app, shown on the phone -->
+  <section class="dawn topo-hero" id="dawn">
+    <div class="scene" id="scene">
+      <img src="./media/dawn.jpg" alt="Granite climbing wall lit by sunrise above a misty valley" fetchpriority="high">
+      <svg viewBox="0 0 1536 864" aria-hidden="true">
+        <path class="rt-bg" d="M 905 700 C 930 610, 962 540, 990 470 S 1046 340, 1036 280 S 1058 190, 1092 134" />
+        <path class="rt-line" id="rtLine" d="M 905 700 C 930 610, 962 540, 990 470 S 1046 340, 1036 280 S 1058 190, 1092 134" />
+        <g id="rtMarks"></g>
+        <circle id="rtDot" r="9" cx="905" cy="700" />
+        <circle id="rtRing" r="9" cx="905" cy="700" />
+      </svg>
+      <div class="pitches" id="pitches">
+        <button type="button" data-i="0"><b>P1</b><span> &middot; Gear room</span></button>
+        <button type="button" data-i="1"><b>P2</b><span> &middot; Snap the label</span></button>
+        <button type="button" data-i="2"><b>P3</b><span> &middot; Look closer</span></button>
+        <button type="button" data-i="3"><b>Anchor</b><span> &middot; First photo vs now</span></button>
+      </div>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="copy">
+      <h1 class="h-xl">Every piece of gear has a story.</h1>
+      <p class="sub">The free gear log for climbers. Snap the label, see every piece&rsquo;s age, and know when to look closer.</p>
+      <div class="herorow"><span class="soon"><img src="./assets/icon-192.png" alt="" width="34" height="34"><span><small>Coming soon</small>on Android</span></span></div>
+    </div>
+    <div class="hphone">
+      <div class="phone" id="hphone">
+        <video data-topo muted playsinline loop preload="metadata" poster="./media/wall.jpg" class="on" aria-label="The gear room: a summary and a wall of gear photos"><source src="./media/wall.mp4" type="video/mp4"></video>
+        <video data-topo muted playsinline preload="metadata" poster="./media/add.jpg" aria-label="Adding a rope: the app reads the label and suggests the details"><source src="./media/add-hero.mp4" type="video/mp4"></video>
+        <video data-topo muted playsinline preload="metadata" poster="./media/attention-hero.jpg" aria-label="A rope flagged for inspection after a big fall"><source src="./media/attention-hero.mp4" type="video/mp4"></video>
+        <video data-topo muted playsinline preload="metadata" poster="./media/patina-hero.jpg" aria-label="The rope's first photo next to today's"><source src="./media/patina-hero.mp4" type="video/mp4"></video>
+      </div>
+      <p class="cap" id="hcap" aria-live="polite">P1 &middot; Gear room</p>
+    </div>
+  </section>
+
+  <!-- 2. Pack -->
+  <section class="pack" id="pack">
+    <div class="grid">
+      <div class="stage2">
+        <div class="shot"><img src="./media/harness.jpg" alt="A climbing harness laid out on granite, ready to pack" loading="lazy"></div>
+        <div class="check" aria-label="Example crag check">
+        <h3>Crag check</h3>
+        <p class="meta">Saturday &middot; 14 pieces</p>
+        <div class="row warn fade"><div class="ic" aria-hidden="true">!</div><div><strong>Single rope</strong><span>Big fall logged on 6 Dec. Inspect before you climb.</span><div class="acts"><i>Inspect now</i><i>Leave it home</i></div></div></div>
+        <div class="row away fade"><div class="ic" aria-hidden="true">&#8226;</div><div><strong>Headlamp</strong><span>Charged 2 days ago</span></div></div>
+        <div class="row away fade"><div class="ic" aria-hidden="true">&rarr;</div><div><strong>Sport draws &times;12</strong><span>With Sam, so not in your bag</span></div></div>
+        <div class="row away fade"><div class="ic" aria-hidden="true">&#8226;</div><div><strong>Everything else</strong><span>Nothing flagged. Partner check before you climb.</span></div></div>
+      </div>
+      </div>
+      <div class="copy fade">
+        <p class="when">6:10 am &middot; Packing</p>
+        <h2 class="h-l">Pack in thirty seconds.</h2>
+        <p class="lead">Crag check puts anything flagged first, asks about your headlamp, and skips what&rsquo;s lent out.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Base -->
+  <section class="base" id="base">
+    <div class="grid">
+      <div class="copy fade">
+        <p class="when">8:30 am &middot; At the base</p>
+        <h2 class="h-l">Snap the label.<br>It fills in the rest.</h2>
+        <p class="lead">Patina Max reads the tag right on your phone, even with no signal, and suggests the details. You check them against the gear and confirm.</p>
+        <div class="found" aria-hidden="true">
+          <div class="chip"><span class="tick">&#10003;</span><div><small>Type</small>Rope</div></div>
+          <div class="chip"><span class="tick">&#10003;</span><div><small>Size</small>9.8 mm &middot; 60 m</div></div>
+          <div class="chip"><span class="tick">&#10003;</span><div><small>Made</small>Sep 2026</div></div>
+          <div class="chip"><span class="tick">&#10003;</span><div><small>Serial</small>26-0917</div></div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="scan" id="scan">
+          <img src="./media/rope-label.jpg" alt="A teal rope with its label: dynamic rope, 9.8 mm, 60 m, EN 892, made 09/2026, lot 26-0917">
+          <div class="lbl" aria-hidden="true">
+            <i class="vf tl"></i><i class="vf tr"></i><i class="vf bl"></i><i class="vf br"></i>
+            <div class="hit" style="left:3.5%;top:4%;width:70%;height:17%"></div>
+            <div class="hit" style="left:3.5%;top:30%;width:83.5%;height:23%"></div>
+            <div class="hit" style="left:3%;top:79.5%;width:38%;height:14%"></div>
+            <div class="hit" style="left:60%;top:80.5%;width:37%;height:14%"></div>
+            <div class="sweep"></div>
+          </div>
+          <div class="flash" aria-hidden="true"></div>
+          <div class="snap" aria-hidden="true"></div>
+        </div>
+        <div class="phone over"><video muted playsinline loop autoplay preload="metadata" poster="./media/add.jpg" aria-label="Adding a rope: the app reads the label and suggests type, date and serial"><source src="./media/add.mp4" type="video/mp4"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Ageing: first vs now -->
+  <section class="age" id="age">
+    <div class="cmp" id="cmp" style="--pos:50%">
+      <img class="new" src="./media/rope.jpg" alt="The rope's first photo: new, bright teal, coiled on granite">
+      <div class="after"><img src="./media/rope-worn.jpg" alt="The same rope now: faded and fuzzy after three and a half years"></div>
+      <div class="handle" aria-hidden="true"><span>&#8592;&nbsp;&#8594;</span></div>
+      <span class="stamp l" aria-hidden="true">First photo &middot; Apr 2023</span>
+      <span class="stamp r" aria-hidden="true">Now &middot; Nov 2026</span>
+      <input class="cmp-range" id="cmpRange" type="range" min="0" max="100" value="50" aria-label="Compare the rope's first photo (April 2023) with now (November 2026)">
+    </div>
+    <div class="copy">
+      <p class="when">2:00 pm &middot; Between routes</p>
+      <h2 class="h-l">Every scuff is a day out.</h2>
+      <p class="lead">Photo history keeps the first photo and every one after. Drag to compare.</p>
+    </div>
+  </section>
+
+  <!-- 5. Closer look -->
+  <section class="closer" id="closer">
+    <div class="bleed" id="closerBg"><img src="./media/hands.jpg" alt="Chalky hands checking a worn spot on a rope"><div class="beam" aria-hidden="true"><img src="./media/hands.jpg" alt=""></div></div>
+    <div class="inner">
+      <div class="fade">
+        <p class="when">4:45 pm &middot; Something happened</p>
+        <h2 class="h-l">Knows when to look closer.</h2>
+        <p class="lead">Big falls, inspections, manufacturer lifespans. Every reminder shows its reason and where it came from. It never says &ldquo;safe&rdquo;.</p>
+      </div>
+      <div class="remind" id="remind" aria-label="Example reminder">
+        <span class="flag">&#9888; Needs attention</span>
+        <h3>Single rope</h3>
+        <p class="brandline">Vellbrook</p>
+        <p>Review before your next climb. Big fall on 6 Dec 2026. Inspect it, and retire it if you have any doubt.</p>
+        <p class="src">Source: your own log from 6 Dec 2026</p>
+        <span class="btn">Inspect</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Gear room -->
+  <section class="room" id="room">
+    <div class="head fade">
+      <div>
+        <p class="when">Back home &middot; Your gear room</p>
+        <h2 class="h-l">Your whole rack, beautifully kept.</h2>
+      </div>
+      <p class="lead">Ages, inspections, who has your draws. Everything in one place, on your phone.</p>
+    </div>
+    <div class="wall" id="wall">
+      <div class="tile fade"><img src="./media/rope-worn.jpg" alt="" loading="lazy"><span class="badge warn">&#9888; Needs attention</span><div class="cap"><strong>Single rope</strong><span>3 yrs &middot; big fall logged</span></div></div>
+      <div class="tile fade"><img src="./media/harness.jpg" alt="" loading="lazy"><span class="badge">Coming up</span><div class="cap"><strong>Sport harness</strong><span>4 yrs &middot; inspection in 3 weeks</span></div></div>
+      <div class="tile fade"><img src="./media/quickdraws.jpg" alt="" loading="lazy"><span class="badge">With Sam</span><div class="cap"><strong>Sport draws &times;12</strong><span>2 yrs &middot; lent on Friday</span></div></div>
+      <div class="tile phone-tile fade"><div class="phone"><video muted playsinline loop autoplay preload="none" poster="./media/patina.jpg" aria-label="First vs now: the same rope photographed new and years later"><source src="./media/patina.mp4" type="video/mp4"></video></div></div>
+      <div class="tile fade"><img src="./media/cams.jpg" alt="" loading="lazy"><div class="cap"><strong>Cams, sizes 0.5&ndash;2</strong><span>&times;3 &middot; 1 yr</span></div></div>
+      <div class="tile fade"><img src="./media/shoes.jpg" alt="" loading="lazy"><div class="cap"><strong>Velcro shoes</strong><span>2 yrs &middot; resoled once</span></div></div>
+      <div class="tile fade"><img src="./media/helmet.jpg" alt="" loading="lazy"><div class="cap"><strong>Crag helmet</strong><span>5 yrs</span></div></div>
+    </div>
+  </section>
+
+  <!-- 7. Dusk -->
+  <section class="dusk" id="dusk">
+    <div class="bleed"><img src="./media/dusk.jpg" alt="A climber with a headlamp walking out on a trail below a cliff at twilight" loading="lazy"></div>
+    <div class="copy">
+      <p class="when" style="color:rgba(255,255,255,.8)">7:20 pm &middot; Hiking out</p>
+      <h2 class="h-xl fade">No account. No ads. Nothing&nbsp;sold.</h2>
+      <p class="fade">Your gear and photos stay on your phone.</p>
+    </div>
+  </section>
+
+  <!-- 8. Out -->
+  <section class="out" id="out">
+    <img class="fade" src="./assets/icon-512.png" alt="Patina Max app icon">
+    <h2 class="fade">Patina Max</h2>
+    <div class="line" id="outLine"></div>
+    <p class="fade">Free. Coming soon on Android. An iPhone version is planned.</p>
+    <span class="cta fade"><span class="dot" aria-hidden="true"></span>Coming soon</span>
+    <p class="fine">Shown with sample gear, sample brands and stand-in photos. Patina Max keeps records; it doesn&rsquo;t inspect or certify gear. Always inspect your gear and follow its instructions.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p>&copy; 2026 Patina Max. Made by Max.</p>
+      <p>Brand and product names belong to their owners. Patina Max isn&rsquo;t affiliated with or endorsed by any gear manufacturer.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="./support/">Support</a>
+      <a href="./privacy/">Privacy</a>
+      <a href="./terms/">Terms</a>
+      <a href="mailto:hello@patinamax.com">hello@patinamax.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="./assets/js/gsap.min.js"></script>
+<script src="./assets/js/ScrollTrigger.min.js"></script>
+<script src="./assets/home.js"></script>
+</body>
+</html>
