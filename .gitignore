@@ -1,2 +1,21 @@
+# macOS and Python leftovers
 .DS_Store
 __pycache__/
+
+# secrets: never commit tokens, keys, keystores or env files (this repo is public)
+.env
+.env.*
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+credentials.json
+*service-account*.json
+.npmrc
+id_rsa*
+
+# local editor and tool settings
+.claude/settings.local.json
+.vscode/
