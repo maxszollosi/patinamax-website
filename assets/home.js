@@ -2,6 +2,11 @@
   const root = document.documentElement;
   const nav = document.getElementById('nav');
   const motion = root.classList.contains('motion') && window.gsap && window.ScrollTrigger;
+  /* Pause animations (WCAG 2.2.2). Remembered for this visit. */
+  let paused = false;
+  try { paused = sessionStorage.getItem('pm-paused') === '1'; } catch (e) {}
+  const pauseFns = [];
+  const onPause = f => pauseFns.push(f);
 
   /* Videos: play only while on screen (saves battery and data). */
   const vids = [...document.querySelectorAll('video:not([data-topo])')];
@@ -9,7 +14,7 @@
   const vio = new IntersectionObserver(entries => entries.forEach(e => {
     if (!motion) return;
     const v = e.target;
-    if (e.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
+    if (e.isIntersecting && !paused) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
   }), { threshold: 0.2 });
   vids.forEach(v => vio.observe(v));
 
@@ -40,7 +45,7 @@
     fit(); addEventListener('resize', fit);
     let cur = 0, raf = 0, timer = 0, pos = 0, visible = true;
     const place = t => { const p = line.getPointAtLength(len * t); [dot, ring].forEach(c => { c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); }); pos = t; };
-    const playCur = () => { const v = pv[cur]; if (!visible) return; try { v.preload = 'auto'; } catch (e) {} const q = v.play(); if (q) q.catch(() => {}); };
+    const playCur = () => { const v = pv[cur]; if (!visible || paused) return; try { v.preload = 'auto'; } catch (e) {} const q = v.play(); if (q) q.catch(() => {}); };
     const pick = i => { if (i === cur && pv[i].classList.contains('on')) return; cur = i;
       labels.forEach((b, j) => b.classList.toggle('on', j === i));
       pv.forEach((v, j) => { if (j === i) { v.classList.add('on'); try { v.currentTime = 0; } catch (e) {} playCur(); } else { v.classList.remove('on'); setTimeout(() => { if (j !== cur) v.pause(); }, 500); } });
@@ -55,10 +60,11 @@
     /* Climb pitch by pitch: arrive, show that screen, stay a while, climb on. After the anchor, lower off and start again. */
     const DWELL = 5200;
     const arrive = i => { labels[i].classList.add('seen'); pick(i); clearTimeout(timer); timer = setTimeout(() => next(i), DWELL); };
-    const next = i => { if (!visible) { timer = setTimeout(() => next(i), 1000); return; }
+    const next = i => { if (!visible || paused) { timer = setTimeout(() => next(i), 1000); return; }
       const n = (i + 1) % stops.length; travel(stops[n], n === 0 ? 1800 : 1500, () => arrive(n)); };
     labels.forEach((b, i) => b.addEventListener('click', () => { cancelAnimationFrame(raf); clearTimeout(timer); travel(stops[i], 900, () => arrive(i)); }));
     new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible) playCur(); else pv.forEach(v => v.pause()); }), { threshold: .15 }).observe(hero);
+    onPause(p => { if (p) pv.forEach(v => v.pause()); else playCur(); });
     const showAll = () => { line.style.strokeDasharray = 'none'; marks.querySelectorAll('g').forEach(g => g.style.opacity = 1); labels.forEach(b => b.classList.add('seen')); };
     window.pmTopo = {
       still() { showAll(); place(stops[0]); labels[0].classList.add('on'); pv.forEach(v => { v.removeAttribute('autoplay'); v.pause(); }); },
@@ -77,11 +83,26 @@
       sec.addEventListener('pointermove', e => { const r = beam.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; pointing = true; last = performance.now(); });
       sec.addEventListener('pointerleave', () => { pointing = false; });
       const tick = n => { if (!on) return;
-        if (!pointing || n - last > 2500) { t += .0045; tx = .6 + .2 * Math.sin(t * 2); ty = .5 + .18 * Math.sin(t * 3.1); }
+        if (!paused && (!pointing || n - last > 2500)) { t += .0045; tx = .6 + .2 * Math.sin(t * 2); ty = .5 + .18 * Math.sin(t * 3.1); }
         x += (tx - x) * .12; y += (ty - y) * .12; set(); requestAnimationFrame(tick); };
       new IntersectionObserver(es => es.forEach(e => { const was = on; on = e.isIntersecting; if (on && !was) requestAnimationFrame(tick); }), { threshold: 0 }).observe(sec);
     }
     set();
+  }
+
+  /* Pause button */
+  {
+    const btn = document.getElementById('motionBtn');
+    const apply = () => {
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      btn.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations');
+      btn.title = paused ? 'Play animations' : 'Pause animations';
+      if (paused) vids.forEach(v => v.pause());
+      else vids.forEach(v => { const r = v.getBoundingClientRect(); if (motion && r.bottom > 0 && r.top < innerHeight) { const p = v.play(); if (p) p.catch(() => {}); } });
+      pauseFns.forEach(f => f(paused));
+    };
+    btn.addEventListener('click', () => { paused = !paused; try { sessionStorage.setItem('pm-paused', paused ? '1' : '0'); } catch (e) {} apply(); });
+    if (paused) apply(); else btn.title = 'Pause animations';
   }
 
   /* Nav: clear over photos, solid over chalk. */
